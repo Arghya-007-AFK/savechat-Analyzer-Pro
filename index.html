@@ -407,6 +407,7 @@ tbody tr:hover td{background:rgba(255,255,255,0.022);}
       <option value="oct18bsai">18th Oct BSAI</option>
       <option value="oct22bsai">22nd Oct BSAI</option>
       <option value="nov4career">4th Nov Students Carrier Guidance</option>
+      <option value="nov29aiia">29th November AIIA</option>
     </select>
   </div>
 
@@ -610,6 +611,7 @@ tbody tr:hover td{background:rgba(255,255,255,0.022);}
       <option value="oct18bsai">18th Oct BSAI</option>
       <option value="oct22bsai">22nd Oct BSAI</option>
       <option value="nov4career">4th Nov Students Carrier Guidance</option>
+      <option value="nov29aiia">29th November AIIA</option>
     </select>
   </div>
 
@@ -2038,8 +2040,33 @@ const PRESET_NOV4CAREER=buildPreset([
      feedback:Object.assign({},_OCT_BSAI_REPL.feedback,{timing:'End of session'}),
    }});
 
-const MANDATORY_PRESETS={march31:PRESET_MARCH31,aug11:PRESET_AUG11,aug9:PRESET_AUG9,aug16:PRESET_AUG16,aug27:PRESET_AUG27,sep6bsai:PRESET_SEP6BSAI,sep6fin:PRESET_SEP6FIN,sep13tech:PRESET_SEP13TECH,oct1bsai:PRESET_OCT1BSAI,oct18bsai:PRESET_OCT18BSAI,oct22bsai:PRESET_OCT22BSAI,nov4career:PRESET_NOV4CAREER};
-const PRESET_LABELS={march31:'31st March Video',aug11:'11th August Video',aug9:'9th August Student Video',aug16:'16th August Business',aug27:'27th August Educators',sep6bsai:'6th September BSAI',sep6fin:'6th September Finance',sep13tech:'13th September Tech',oct1bsai:'1st Oct BSAI',oct18bsai:'18th Oct BSAI',oct22bsai:'22nd Oct BSAI',nov4career:'4th Nov Students Carrier Guidance'};
+// 29th November AIIA — "AI Income Accelerator" program. Same "Claude Powered … Side Income"
+// welcome as 22nd Oct; WisprFlow is Tool 2 (wisprflow.ai); no Tool 8 in the sheet (numbering
+// jumps 7 → 9); ATS Resume GPT and Yoodli are listed unlabeled after Tool 9. Review link is
+// be10X-review. No Referral tracker, LinkedIn Prompt, WhatsApp or Samantha.
+const PRESET_NOV29AIIA=buildPreset([
+  _mm('Tool Link','Tool 1 – NotebookLM','notebooklm.google','Tool 1',_NOTEBOOKLM_OCT),
+  _mm('Tool Link','Tool 2 – WisprFlow','wisprflow.ai','Tool 2',{key:'wisprflow'}),
+  _mm('Tool Link','Tool 3 – Stitch','stitch.withgoogle.com','Tool 3'),
+  _mm('Tool Link','Tool 4 – AI Studio','aistudio.google.com','Tool 4'),
+  _mm('Tool Link','Tool 5 – Julius AI','julius.ai','Tool 5'),
+  _mm('Tool Link','Tool 6 – Higgsfield','higgsfield.ai','Tool 6'),
+  _mm('Tool Link','Tool 7 – Claude Skills','claude.com/skills','Tool 7'),
+  _mm('Tool Link','Tool 9 – ElevenLabs','elevenlabs.io','Tool 9'),
+  _mm('Tool Link','ATS Resume GPT','be10x-ats-resume-generator','After Tool 9 (unlabeled)'),
+  _mm('Tool Link','Yoodli','yoodli.ai','After Tool 9 (unlabeled)'),
+],{skip:['whatsapp','samantha','referral'],
+   replace:{
+     welcome:_WELCOME_BSAI,
+     audio:_OCT_BSAI_REPL.audio,
+     stay:_mm('Engagement','Stay Till End Alert','Important Information. Please ensure you stay until the end','After Higgsfield & after Yoodli',{key:'stay'}),
+     aica:_mm('Sales / AIIA','AIIA Pitch + Payment Link','AI Income Accelerator','Price reveal',{key:'aica'}),
+     altpay:Object.assign({},_OCT_BSAI_REPL.altpay,{cat:'Sales / AIIA'}),
+     feedback:_mm('Closing','Feedback / Review Link','link.be10x.in/be10X-review','End of session',{key:'feedback'}),
+   }});
+
+const MANDATORY_PRESETS={march31:PRESET_MARCH31,aug11:PRESET_AUG11,aug9:PRESET_AUG9,aug16:PRESET_AUG16,aug27:PRESET_AUG27,sep6bsai:PRESET_SEP6BSAI,sep6fin:PRESET_SEP6FIN,sep13tech:PRESET_SEP13TECH,oct1bsai:PRESET_OCT1BSAI,oct18bsai:PRESET_OCT18BSAI,oct22bsai:PRESET_OCT22BSAI,nov4career:PRESET_NOV4CAREER,nov29aiia:PRESET_NOV29AIIA};
+const PRESET_LABELS={march31:'31st March Video',aug11:'11th August Video',aug9:'9th August Student Video',aug16:'16th August Business',aug27:'27th August Educators',sep6bsai:'6th September BSAI',sep6fin:'6th September Finance',sep13tech:'13th September Tech',oct1bsai:'1st Oct BSAI',oct18bsai:'18th Oct BSAI',oct22bsai:'22nd Oct BSAI',nov4career:'4th Nov Students Carrier Guidance',nov29aiia:'29th November AIIA'};
 let sessionPreset='march31';
 
 let mandatoryResults = [];       // populated by checkMandatory()
@@ -2138,6 +2165,7 @@ const CAT_COLORS = {
   'Sales / AICA':   '#ec4899',
   'Sales / BSAI':   '#ec4899',
   'Sales / AICL':   '#ec4899',
+  'Sales / AIIA':   '#ec4899',
   'Closing':        '#a78bfa',
 };
 
